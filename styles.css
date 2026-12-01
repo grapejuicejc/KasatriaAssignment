@@ -1,0 +1,187 @@
+body {
+    margin: 0;
+    background: #000;
+    color: #fff;
+    font-family: Helvetica, Arial, sans-serif;
+}
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at center, #0a2a2a 0%, #000 70%);
+}
+
+.login-box {
+    text-align: center;
+    padding: 40px 48px;
+    border: 1px solid rgba(127, 255, 255, 0.25);
+    box-shadow: 0 0 24px rgba(0, 255, 255, 0.15);
+    background: rgba(0, 20, 20, 0.6);
+}
+
+.login-box h1 {
+    margin: 0 0 8px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    color: rgba(127, 255, 255, 0.9);
+}
+
+.login-box p { color: rgba(127, 255, 255, 0.6); }
+.login-box a { color: #8ff; }
+
+.g_id_signin { display: inline-block; margin-top: 16px; }
+
+.error { color: #f88 !important; margin-top: 16px; }
+
+.avatar { width: 64px; height: 64px; border-radius: 50%; margin-bottom: 12px; }
+
+/* ===================== 3D table page ===================== */
+.table-page { overflow: hidden; height: 100vh; }
+
+#loading {
+    position: absolute; top: 50%; width: 100%;
+    text-align: center; color: rgba(127, 255, 255, 0.75);
+}
+
+/* Top bar */
+#user-bar {
+    position: absolute; top: 12px; right: 16px; z-index: 2;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; color: rgba(127, 255, 255, 0.8);
+}
+#user-bar img { width: 28px; height: 28px; border-radius: 50%; }
+#user-bar a {
+    color: rgba(127, 255, 255, 0.8); text-decoration: none;
+    border: 1px solid rgba(127, 255, 255, 0.5); padding: 3px 10px;
+}
+#user-bar a:hover { background: rgba(0, 255, 255, 0.3); }
+
+/* #legend {
+    position: absolute; top: 16px; left: 16px; z-index: 2;
+    font-size: 12px; color: rgba(255, 255, 255, 0.8);
+} */
+/* Top-left colour key */
+#worth-key {
+    position: absolute; top: 16px; left: 16px; z-index: 2;
+    font-size: 12px; color: rgba(255, 255, 255, 0.8);
+}
+.swatch {
+    display: inline-block; width: 10px; height: 10px;
+    margin: 0 5px 0 12px; vertical-align: -1px;
+}
+.swatch:first-child { margin-left: 0; }
+.swatch.red    { background: #EF3022; }
+.swatch.orange { background: #FDCA35; }
+.swatch.green  { background: #3A9F48; }
+
+/* Legend: bottom-right gradient bar (Image B) */
+#legend {
+    position: absolute; bottom: 22px; right: 24px; z-index: 2;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: #fff;
+}
+#legend .gradient {
+    width: 140px; height: 8px;
+    background: linear-gradient(to right, #EF3022, #FDCA35, #3A9F48);
+}
+
+/* Net Worth colours: dark tinted background + bright border/glow (Image B) */
+.worth-red {
+    --bg: rgba(239, 48, 34, 0.18);
+    --border: #EF3022;
+    --glow: rgba(239, 48, 34, 0.55);
+}
+.worth-orange {
+    --bg: rgba(253, 202, 53, 0.15);
+    --border: #FDCA35;
+    --glow: rgba(253, 202, 53, 0.5);
+}
+.worth-green {
+    --bg: rgba(58, 159, 72, 0.18);
+    --border: #3A9F48;
+    --glow: rgba(58, 159, 72, 0.55);
+}
+
+/* Tile contents (Image B) */
+.element .photo {
+    position: absolute; top: 24px; left: 50%; transform: translateX(-50%);
+    width: 84px; height: 84px; object-fit: cover;
+    background: rgba(255, 255, 255, 0.08);
+}
+.element .name {
+    position: absolute; top: 114px; left: 4px; right: 4px;
+    font-size: 10px; font-weight: bold; color: #fff;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.element .interest {
+    position: absolute; top: 130px; left: 0; right: 0;
+    font-size: 9px; color: rgba(255, 255, 255, 0.7);
+}
+
+/* Tiles */
+.element {
+    width: 120px;
+    height: 160px;
+    box-sizing: border-box;
+    position: relative;
+    text-align: center;
+    cursor: default;
+    border: 1px solid var(--border);
+    background-color: var(--bg);
+    box-shadow: 0 0 12px var(--glow);
+}
+.element:hover {
+    border-color: rgba(255, 255, 255, 0.75);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.75);
+}
+
+/* Net Worth colours */
+/* .worth-red    { --bg: rgba(220, 40, 40, 0.55); --border: rgba(255, 120, 120, 0.4); --glow: rgba(220, 40, 40, 0.6); }
+.worth-orange { --bg: rgba(240, 140, 0, 0.55); --border: rgba(255, 190, 90, 0.4);  --glow: rgba(240, 140, 0, 0.6); }
+.worth-green  { --bg: rgba(30, 180, 70, 0.55); --border: rgba(90, 255, 140, 0.4);  --glow: rgba(30, 180, 70, 0.6); } */
+
+.element .country {
+    position: absolute; top: 8px; left: 8px;
+    font-size: 12px; font-weight: bold; color: rgba(255, 255, 255, 0.85);
+}
+.element .age {
+    position: absolute; top: 8px; right: 8px;
+    font-size: 12px; color: rgba(255, 255, 255, 0.85);
+}
+/* .element .photo {
+    position: absolute; top: 28px; left: 50%; transform: translateX(-50%);
+    width: 64px; height: 64px; object-fit: cover;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: rgba(0, 0, 0, 0.3);
+}
+.element .name {
+    position: absolute; top: 98px; left: 4px; right: 4px;
+    font-size: 11px; font-weight: bold; color: #fff;
+    text-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+.element .interest {
+    position: absolute; bottom: 7px; left: 0; right: 0;
+    font-size: 10px; color: rgba(255, 255, 255, 0.75);
+} */
+
+/* Layout buttons */
+#menu {
+    position: absolute; bottom: 20px; width: 100%;
+    text-align: center; z-index: 2;
+}
+#menu button {
+    color: rgba(127, 255, 255, 0.75);
+    background: transparent;
+    outline: 1px solid rgba(127, 255, 255, 0.75);
+    border: 0;
+    padding: 5px 10px;
+    margin: 0 4px;
+    cursor: pointer;
+    font-size: 13px;
+}
+#menu button:hover { background-color: rgba(0, 255, 255, 0.5); }
+#menu button.active { color: #000; background-color: rgba(0, 255, 255, 0.75); }

@@ -1,0 +1,18 @@
+runtime: php83
+entrypoint: serve router.php
+
+instance_class: F1
+automatic_scaling:
+  max_instances: 1      # one instance, so login sessions aren't lost between copies
+
+handlers:
+  # CSS and JS files served directly
+  - url: /(.+\.(css|js))$
+    static_files: \1
+    upload: .+\.(css|js)$
+    secure: always
+
+  # Everything else goes to router.php
+  - url: /.*
+    script: auto
+    secure: always      # forces https
